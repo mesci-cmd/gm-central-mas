@@ -40,7 +40,8 @@ gm-central-mas/
 │   ├── a0/                  # 无记忆测试与角色首轮快照提取
 │   ├── a1/                  # 完整共享历史实验
 │   ├── a3/                  # 人工角色个性化片段实验
-│   └── ai_a3/               # AI 自动选择片段与实验
+│   └── ai_a3/               # AI 自动选择片段、提示词与实验
+├── configs/                 # 模型部署和实验运行配置
 ├── requirements/
 ├── scripts/
 └── docs/
@@ -52,6 +53,8 @@ gm-central-mas/
   模型客户端、G-Memory 注入和评测入口；
 - ALFWorld 的顺序式环境、角色协议、团队协作和运行入口；
 - AppWorld 与 ALFWorld 的 H0、A0、A1、A3、AI-A3 实验代码；
+- AI-A3 角色化历史片段选择提示词；
+- Qwen3.5-9B、vLLM、请求参数和任务执行预算的固定实验配置；
 - 项目自有的 `gmemory_integration` 适配层，用于连接
   `appworld_mas/gmemory_bridge.py` 与官方 G-Memory；
 - 固定到指定提交的官方 G-Memory 安装脚本；
@@ -123,6 +126,24 @@ bash experiments/ai_a3/run_ai_a3_alfworld.sh
 
 A0、A1、A3 和 AI-A3 的完整执行顺序见
 [docs/reproduce.md](docs/reproduce.md)。
+
+## AI-A3 提示词与实验配置
+
+AI 自动片段选择所使用的提示词同时提供可在线查看的 Markdown 版本和原始
+Word 版本：
+
+- [片段选择提示词（Markdown）](experiments/ai_a3/prompts/片段选择提示词.md)
+- [片段选择提示词（原始 Word）](experiments/ai_a3/prompts/片段选择提示词.docx)
+
+完整模型部署与实验运行配置同样提供两种格式：
+
+- [实验配置（Markdown）](configs/实验配置.md)
+- [实验配置（原始 Word）](configs/实验配置.docx)
+
+该配置固定了 Qwen3.5-9B 的模型 revision、vLLM 与依赖版本、模型服务启动
+参数、关闭 thinking 的请求设置，以及客户端 65536 Token 上下文和单任务
+执行预算。正式运行前应先核对模型中英文名称、量化方式、工具调用解析方式、
+上下文预算和任务顺序，不能只核对模型名称。
 
 ## 外部依赖
 
