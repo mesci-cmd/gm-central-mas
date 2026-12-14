@@ -1,0 +1,8 @@
+-r base.txt
+finch_clust==0.2.0
+finchpy==0.0.1
+langchain==0.3.25
+langchain-chroma==0.2.3
+networkx==3.3
+scikit-learn==1.6.1
+sentence-transformers==3.4.1

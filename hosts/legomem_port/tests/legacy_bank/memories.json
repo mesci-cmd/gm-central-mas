@@ -1,0 +1,14 @@
+[
+  {
+    "memory_id": "legacy-1",
+    "task_description": "old task",
+    "high_level_plan": "old plan",
+    "subtasks": [
+      {
+        "agent": "executor",
+        "steps": "act({'action': 'old action'})"
+      }
+    ],
+    "final_answer": "Task completed"
+  }
+]

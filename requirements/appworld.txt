@@ -1,0 +1,5 @@
+-r base.txt
+
+# Install AppWorld from the benchmark checkout used for the experiments.
+# The code was validated against AppWorld 0.2.0.dev0:
+#   pip install -e /path/to/appworld
